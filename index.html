@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAGE - نظام الشفافية من المصنع إلى المنزل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">SAGE</span>
+                    <span class="logo-sub">نظام الشفافية</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                <span>لوحة التحكم</span>
+            </a>
+            <a href="#" class="nav-item" data-page="orders">
+                <div class="nav-icon"><i class="fas fa-clipboard-list"></i></div>
+                <span>الطلبات</span>
+                <span class="badge">12</span>
+            </a>
+            <a href="#" class="nav-item" data-page="customer-journey">
+                <div class="nav-icon"><i class="fas fa-route"></i></div>
+                <span>رحلة العميل</span>
+            </a>
+            <a href="#" class="nav-item" data-page="workshop">
+                <div class="nav-icon"><i class="fas fa-hammer"></i></div>
+                <span>الورشة</span>
+                <span class="badge pulse">3</span>
+            </a>
+            <a href="#" class="nav-item" data-page="approvals">
+                <div class="nav-icon"><i class="fas fa-check-double"></i></div>
+                <span>بوابات الموافقة</span>
+                <span class="badge warning">5</span>
+            </a>
+            <a href="#" class="nav-item" data-page="delivery">
+                <div class="nav-icon"><i class="fas fa-truck"></i></div>
+                <span>التوصيل</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reviews">
+                <div class="nav-icon"><i class="fas fa-star"></i></div>
+                <span>التقييمات</span>
+            </a>
+            <a href="#" class="nav-item" data-page="craftsmen">
+                <div class="nav-icon"><i class="fas fa-users"></i></div>
+                <span>الحرفيون</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <span>م</span>
+                    <div class="online-dot"></div>
+                </div>
+                <div class="user-meta">
+                    <strong>محمد السالم</strong>
+                    <small>المالك - المدير التنفيذي</small>
+                </div>
+                <button class="settings-btn"><i class="fas fa-ellipsis-v"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="topbar-title">
+                <h1 id="pageTitle">لوحة التحكم</h1>
+                <span class="date-display" id="dateDisplay"></span>
+            </div>
+            <div class="topbar-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="بحث في النظام...">
+                </div>
+                <button class="topbar-btn" id="notifBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notif-count">7</span>
+                </button>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>مباشر</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== DASHBOARD PAGE ==================== -->
+        <section class="page active" id="page-dashboard">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h2>مرحباً محمد</h2>
+                    <p>لديك <strong>5 موافقات</strong> معلقة و <strong>3 حرفيين</strong> نشطين الآن</p>
+                </div>
+                <div class="welcome-visual">
+                    <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+                    <div class="floating-leaf delay"><i class="fas fa-leaf"></i></div>
+                    <div class="floating-leaf delay2"><i class="fas fa-leaf"></i></div>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-1">
+                    <div class="kpi-glow"></div>
+                    <div class="kpi-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" data-target="156">0</span>
+                        <span class="kpi-label">إجمالي الطلبات</span>
+                    </div>
+                    <span class="kpi-trend up"><i class="fas fa-trending-up"></i> +12%</span>
+                    <div class="kpi-sparkline" id="spark1"></div>
+                </div>
+                <div class="kpi-card kpi-2">
+                    <div class="kpi-glow"></div>
+                    <div class="kpi-icon"><i class="fas fa-tools"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" data-target="23">0</span>
+                        <span class="kpi-label">طلبات نشطة</span>
+                    </div>
+                    <span class="kpi-trend up"><i class="fas fa-trending-up"></i> +8%</span>
+                    <div class="kpi-sparkline" id="spark2"></div>
+                </div>
+                <div class="kpi-card kpi-3">
+                    <div class="kpi-glow"></div>
+                    <div class="kpi-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" data-target="133">0</span>
+                        <span class="kpi-label">مكتملة</span>
+                    </div>
+                    <span class="kpi-trend up"><i class="fas fa-trending-up"></i> +15%</span>
+                    <div class="kpi-sparkline" id="spark3"></div>
+                </div>
+                <div class="kpi-card kpi-4">
+                    <div class="kpi-glow"></div>
+                    <div class="kpi-icon"><i class="fas fa-heart"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" data-target="97" data-suffix="%">0</span>
+                        <span class="kpi-label">رضا العملاء</span>
+                    </div>
+                    <span class="kpi-trend up"><i class="fas fa-trending-up"></i> +3%</span>
+                    <div class="kpi-sparkline" id="spark4"></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Active Orders Timeline -->
+                <div class="card glass large">
+                    <div class="card-header">
+                        <h3><i class="fas fa-stream"></i> الطلبات النشطة</h3>
+                        <button class="btn-glass">عرض الكل <i class="fas fa-arrow-left"></i></button>
+                    </div>
+                    <div class="orders-timeline">
+                        <div class="timeline-order">
+                            <div class="order-info">
+                                <strong>طاولة جوز #ORD-7823</strong>
+                                <span>أحمد خالد - الرياض</span>
+                            </div>
+                            <div class="milestone-tracker">
+                                <div class="milestone done"><i class="fas fa-tree"></i><small>الخشب</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone active"><i class="fas fa-hammer"></i><small>الصناعة</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-paint-roller"></i><small>التشطيب</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-clipboard-check"></i><small>الفحص</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-truck"></i><small>التوصيل</small></div>
+                            </div>
+                            <div class="progress-ring" data-progress="40">
+                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad1)" stroke-width="3" stroke-dasharray="40, 100" stroke-linecap="round"/></svg>
+                                <span>40%</span>
+                            </div>
+                        </div>
+                        <div class="timeline-order">
+                            <div class="order-info">
+                                <strong>مكتب بلوط #ORD-7819</strong>
+                                <span>سارة محمد - جدة</span>
+                            </div>
+                            <div class="milestone-tracker">
+                                <div class="milestone done"><i class="fas fa-tree"></i><small>الخشب</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone done"><i class="fas fa-hammer"></i><small>الصناعة</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone done"><i class="fas fa-paint-roller"></i><small>التشطيب</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone active"><i class="fas fa-clipboard-check"></i><small>الفحص</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-truck"></i><small>التوصيل</small></div>
+                            </div>
+                            <div class="progress-ring" data-progress="80">
+                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad1)" stroke-width="3" stroke-dasharray="80, 100" stroke-linecap="round"/></svg>
+                                <span>80%</span>
+                            </div>
+                        </div>
+                        <div class="timeline-order">
+                            <div class="order-info">
+                                <strong>كرسي صالون #ORD-7825</strong>
+                                <span>فهد العتيبي - الدمام</span>
+                            </div>
+                            <div class="milestone-tracker">
+                                <div class="milestone active"><i class="fas fa-tree"></i><small>الخشب</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-hammer"></i><small>الصناعة</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-paint-roller"></i><small>التشطيب</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-clipboard-check"></i><small>الفحص</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-truck"></i><small>التوصيل</small></div>
+                            </div>
+                            <div class="progress-ring" data-progress="10">
+                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad1)" stroke-width="3" stroke-dasharray="10, 100" stroke-linecap="round"/></svg>
+                                <span>10%</span>
+                            </div>
+                        </div>
+                        <div class="timeline-order">
+                            <div class="order-info">
+                                <strong>خزانة أرز #ORD-7830</strong>
+                                <span>نورة القحطاني - مكة</span>
+                            </div>
+                            <div class="milestone-tracker">
+                                <div class="milestone done"><i class="fas fa-tree"></i><small>الخشب</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone done"><i class="fas fa-hammer"></i><small>الصناعة</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone active"><i class="fas fa-paint-roller"></i><small>التشطيب</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-clipboard-check"></i><small>الفحص</small></div>
+                                <div class="milestone-line"></div>
+                                <div class="milestone"><i class="fas fa-truck"></i><small>التوصيل</small></div>
+                            </div>
+                            <div class="progress-ring" data-progress="55">
+                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad1)" stroke-width="3" stroke-dasharray="55, 100" stroke-linecap="round"/></svg>
+                                <span>55%</span>
+                            </div>
+                        </div>
+                        <div class="timeline-order">
+                            <div class="order-info">
+                                <strong>رف كتب #ORD-7832</strong>
+                                <span>عبدالله الشمري - المدينة</span>
+                            </div>
+                            <div class="milestone-tracker">
+                                <div class="milestone done"><i class="fas fa-tree"></i><small>الخشب</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone done"><i class="fas fa-hammer"></i><small>الصناعة</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone done"><i class="fas fa-paint-roller"></i><small>التشطيب</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone done"><i class="fas fa-clipboard-check"></i><small>الفحص</small></div>
+                                <div class="milestone-line done"></div>
+                                <div class="milestone active"><i class="fas fa-truck"></i><small>التوصيل</small></div>
+                            </div>
+                            <div class="progress-ring" data-progress="95">
+                                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad2)" stroke-width="3" stroke-dasharray="95, 100" stroke-linecap="round"/></svg>
+                                <span>95%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- SVG Gradients -->
+                    <svg width="0" height="0"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#D4A853"/><stop offset="100%" style="stop-color:#22C55E"/></linearGradient><linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#22C55E"/><stop offset="100%" style="stop-color:#2D5A27"/></linearGradient></defs></svg>
+                </div>
+
+                <!-- Live Activity Feed -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <h3><i class="fas fa-bolt"></i> النشاط المباشر</h3>
+                        <span class="live-badge"><span class="live-dot"></span> مباشر</span>
+                    </div>
+                    <div class="activity-feed" id="activityFeed">
+                        <div class="activity-item">
+                            <div class="activity-icon green"><i class="fas fa-camera"></i></div>
+                            <div class="activity-content">
+                                <strong>الحرفي يوسف</strong> رفع صورة جديدة
+                                <small>طاولة جوز #ORD-7823 - مرحلة الصناعة</small>
+                                <span class="activity-time">منذ 5 دقائق</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon gold"><i class="fas fa-check"></i></div>
+                            <div class="activity-content">
+                                <strong>سارة محمد</strong> وافقت على التشطيب
+                                <small>مكتب بلوط #ORD-7819 - تشطيب مات</small>
+                                <span class="activity-time">منذ 23 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon blue"><i class="fas fa-truck"></i></div>
+                            <div class="activity-content">
+                                <strong>السائق خالد</strong> في الطريق
+                                <small>رف كتب #ORD-7832 - الوصول خلال 35 دقيقة</small>
+                                <span class="activity-time">منذ 30 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon purple"><i class="fas fa-tree"></i></div>
+                            <div class="activity-content">
+                                <strong>فهد العتيبي</strong> يختار الخشب
+                                <small>كرسي صالون #ORD-7825 - 3 خيارات متاحة</small>
+                                <span class="activity-time">منذ 45 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon green"><i class="fas fa-star"></i></div>
+                            <div class="activity-content">
+                                <strong>منى الحربي</strong> أضافت تقييم 5 نجوم
+                                <small>"حرفية استثنائية، أنصح الجميع"</small>
+                                <span class="activity-time">منذ ساعة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon gold"><i class="fas fa-microphone"></i></div>
+                            <div class="activity-content">
+                                <strong>الحرفي أبو علي</strong> أرسل ملاحظة صوتية
+                                <small>خزانة أرز #ORD-7830 - شرح تقنية التشطيب</small>
+                                <span class="activity-time">منذ ساعتين</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approval Gates Status -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <h3><i class="fas fa-door-open"></i> بوابات الموافقة</h3>
+                        <span class="badge warning">5 معلقة</span>
+                    </div>
+                    <div class="approval-summary">
+                        <div class="approval-stat">
+                            <div class="approval-circle pending"><span>5</span></div>
+                            <small>معلقة</small>
+                        </div>
+                        <div class="approval-stat">
+                            <div class="approval-circle approved"><span>28</span></div>
+                            <small>موافق عليها</small>
+                        </div>
+                        <div class="approval-stat">
+                            <div class="approval-circle rejected"><span>2</span></div>
+                            <small>مرفوضة</small>
+                        </div>
+                    </div>
+                    <div class="pending-approvals">
+                        <div class="pending-item">
+                            <span class="pending-type timber"><i class="fas fa-tree"></i> اختيار الخشب</span>
+                            <span>كرسي صالون #7825</span>
+                            <span class="pending-time">منذ 45 دقيقة</span>
+                        </div>
+                        <div class="pending-item">
+                            <span class="pending-type finish"><i class="fas fa-paint-roller"></i> اختيار التشطيب</span>
+                            <span>طاولة قهوة #7828</span>
+                            <span class="pending-time">منذ 3 ساعات</span>
+                        </div>
+                        <div class="pending-item">
+                            <span class="pending-type delivery"><i class="fas fa-truck"></i> تأكيد التوصيل</span>
+                            <span>مكتبة #7815</span>
+                            <span class="pending-time">منذ 5 ساعات</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-area"></i> أداء الشهر</h3>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active">سنوي</button>
+                            <button class="chart-tab">شهري</button>
+                            <button class="chart-tab">أسبوعي</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Workshop Status -->
+                <div class="card glass">
+                    <div class="card-header">
+                        <h3><i class="fas fa-industry"></i> حالة الورشة</h3>
+                        <span class="live-badge"><span class="live-dot"></span> 3 نشط</span>
+                    </div>
+                    <div class="workshop-status">
+                        <div class="craftsman-status">
+                            <div class="craftsman-avatar gradient-1">ي</div>
+                            <div class="craftsman-meta">
+                                <strong>الحرفي يوسف</strong>
+                                <small>يعمل على #ORD-7823</small>
+                            </div>
+                            <span class="status-pill active"><span class="status-dot-sm"></span> نشط</span>
+                        </div>
+                        <div class="craftsman-status">
+                            <div class="craftsman-avatar gradient-2">ع</div>
+                            <div class="craftsman-meta">
+                                <strong>أبو علي</strong>
+                                <small>تشطيب #ORD-7830</small>
+                            </div>
+                            <span class="status-pill active"><span class="status-dot-sm"></span> نشط</span>
+                        </div>
+                        <div class="craftsman-status">
+                            <div class="craftsman-avatar gradient-3">س</div>
+                            <div class="craftsman-meta">
+                                <strong>سعيد المنجار</strong>
+                                <small>فحص جودة #ORD-7819</small>
+                            </div>
+                            <span class="status-pill active"><span class="status-dot-sm"></span> نشط</span>
+                        </div>
+                        <div class="craftsman-status">
+                            <div class="craftsman-avatar gradient-4">م</div>
+                            <div class="craftsman-meta">
+                                <strong>ماجد النجار</strong>
+                                <small>ينتظر موافقة العميل</small>
+                            </div>
+                            <span class="status-pill waiting">بانتظار</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ORDERS PAGE ==================== -->
+        <section class="page" id="page-orders">
+            <div class="page-header">
+                <div class="filters">
+                    <button class="filter-btn active">الكل <span class="count">23</span></button>
+                    <button class="filter-btn">نشط <span class="count">12</span></button>
+                    <button class="filter-btn">معلق <span class="count">5</span></button>
+                    <button class="filter-btn">مكتمل <span class="count">133</span></button>
+                </div>
+                <button class="btn-gradient"><i class="fas fa-plus"></i> طلب جديد</button>
+            </div>
+            <div class="card glass">
+                <div class="orders-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>المنتج</th>
+                                <th>العميل</th>
+                                <th>المدينة</th>
+                                <th>المرحلة</th>
+                                <th>الحالة</th>
+                                <th>التقدم</th>
+                                <th>الموعد المتوقع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="order-row" onclick="showOrderDetail('ORD-7823')">
+                                <td><strong>#ORD-7823</strong></td>
+                                <td>طاولة طعام من خشب الجوز</td>
+                                <td>أحمد خالد</td>
+                                <td>الرياض</td>
+                                <td><span class="stage-badge crafting"><i class="fas fa-hammer"></i> الصناعة</span></td>
+                                <td><span class="status-pill active"><span class="status-dot-sm"></span> نشط</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill" style="width:40%"></div></div></td>
+                                <td>15 مارس 2026</td>
+                            </tr>
+                            <tr class="order-row">
+                                <td><strong>#ORD-7819</strong></td>
+                                <td>مكتب من خشب البلوط</td>
+                                <td>سارة محمد</td>
+                                <td>جدة</td>
+                                <td><span class="stage-badge qc"><i class="fas fa-clipboard-check"></i> الفحص</span></td>
+                                <td><span class="status-pill active"><span class="status-dot-sm"></span> نشط</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill" style="width:80%"></div></div></td>
+                                <td>5 مارس 2026</td>
+                            </tr>
+                            <tr class="order-row">
+                                <td><strong>#ORD-7825</strong></td>
+                                <td>كرسي صالون</td>
+                                <td>فهد العتيبي</td>
+                                <td>الدمام</td>
+                                <td><span class="stage-badge timber"><i class="fas fa-tree"></i> اختيار الخشب</span></td>
+                                <td><span class="status-pill pending">معلق</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill" style="width:10%"></div></div></td>
+                                <td>25 مارس 2026</td>
+                            </tr>
+                            <tr class="order-row">
+                                <td><strong>#ORD-7830</strong></td>
+                                <td>خزانة من خشب الأرز</td>
+                                <td>نورة القحطاني</td>
+                                <td>مكة</td>
+                                <td><span class="stage-badge finishing"><i class="fas fa-paint-roller"></i> التشطيب</span></td>
+                                <td><span class="status-pill active"><span class="status-dot-sm"></span> نشط</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill" style="width:55%"></div></div></td>
+                                <td>12 مارس 2026</td>
+                            </tr>
+                            <tr class="order-row">
+                                <td><strong>#ORD-7832</strong></td>
+                                <td>رف كتب</td>
+                                <td>عبدالله الشمري</td>
+                                <td>المدينة</td>
+                                <td><span class="stage-badge delivery"><i class="fas fa-truck"></i> التوصيل</span></td>
+                                <td><span class="status-pill delivery"><i class="fas fa-shipping-fast"></i> في الطريق</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill" style="width:95%"></div></div></td>
+                                <td>اليوم</td>
+                            </tr>
+                            <tr class="order-row">
+                                <td><strong>#ORD-7810</strong></td>
+                                <td>طاولة قهوة</td>
+                                <td>منى الحربي</td>
+                                <td>الطائف</td>
+                                <td><span class="stage-badge completed"><i class="fas fa-check-circle"></i> مكتمل</span></td>
+                                <td><span class="status-pill completed">مكتمل</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill complete" style="width:100%"></div></div></td>
+                                <td>تم التسليم</td>
+                            </tr>
+                            <tr class="order-row">
+                                <td><strong>#ORD-7828</strong></td>
+                                <td>طاولة قهوة من الزان</td>
+                                <td>خالد الدوسري</td>
+                                <td>الخبر</td>
+                                <td><span class="stage-badge finishing"><i class="fas fa-paint-roller"></i> التشطيب</span></td>
+                                <td><span class="status-pill pending">بانتظار الموافقة</span></td>
+                                <td><div class="progress-bar gradient"><div class="progress-fill" style="width:50%"></div></div></td>
+                                <td>18 مارس 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CUSTOMER JOURNEY PAGE ==================== -->
+        <section class="page" id="page-customer-journey">
+            <div class="journey-header">
+                <div class="journey-select">
+                    <label>عرض رحلة الطلب:</label>
+                    <select id="journeyOrder" onchange="updateJourney()">
+                        <option value="7823">طاولة جوز #ORD-7823 - أحمد خالد</option>
+                        <option value="7819">مكتب بلوط #ORD-7819 - سارة محمد</option>
+                        <option value="7830">خزانة أرز #ORD-7830 - نورة القحطاني</option>
+                    </select>
+                </div>
+            </div>
+            <div class="customer-phone-frame">
+                <div class="phone-dynamic-island"></div>
+                <div class="phone-content">
+                    <div class="phone-header">
+                        <div class="phone-logo"><i class="fas fa-leaf"></i> SAGE</div>
+                        <div class="phone-icons"><i class="fas fa-bell"></i> <i class="fas fa-user-circle"></i></div>
+                    </div>
+                    <div class="journey-product">
+                        <h2>طاولة الطعام من خشب الجوز</h2>
+                        <p>WALNUT DINING TABLE</p>
+                    </div>
+                    <div class="journey-milestones">
+                        <div class="j-milestone done">
+                            <div class="j-milestone-icon"><i class="fas fa-tree"></i></div>
+                            <span>الخشب</span>
+                            <i class="fas fa-check-circle check"></i>
+                        </div>
+                        <div class="j-connector done"></div>
+                        <div class="j-milestone active">
+                            <div class="j-milestone-icon"><i class="fas fa-hammer"></i></div>
+                            <span>الصناعة</span>
+                            <div class="pulse-ring"></div>
+                        </div>
+                        <div class="j-connector"></div>
+                        <div class="j-milestone">
+                            <div class="j-milestone-icon"><i class="fas fa-paint-roller"></i></div>
+                            <span>التشطيب</span>
+                        </div>
+                        <div class="j-connector"></div>
+                        <div class="j-milestone">
+                            <div class="j-milestone-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <span>الفحص</span>
+                        </div>
+                        <div class="j-connector"></div>
+                        <div class="j-milestone">
+                            <div class="j-milestone-icon"><i class="fas fa-truck"></i></div>
+                            <span>التوصيل</span>
+                        </div>
+                    </div>
+                    <div class="journey-progress-bar">
+                        <div class="journey-fill" style="width:40%"></div>
+                        <span>40% مكتمل</span>
+                    </div>
+                    <div class="live-update-card">
+                        <div class="live-tag"><span class="live-dot"></span> تحديث مباشر</div>
+                        <h4>الحرفي يوسف يعمل على طاولتك</h4>
+                        <div class="update-image">
+                            <div class="image-placeholder">
+                                <i class="fas fa-image"></i>
+                                <span>صورة تفصيل النجارة</span>
+                                <small>منذ ساعتين</small>
+                            </div>
+                        </div>
+                        <div class="voice-note">
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                            <div class="wave-form"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                            <span class="duration">0:42</span>
+                        </div>
+                        <p class="voice-text">"اليوم أعمل على تثبيت الأرجل. الخشب يتجاوب بشكل جميل."</p>
+                    </div>
+                    <div class="craftsman-card">
+                        <div class="craftsman-photo gradient-1"><i class="fas fa-user"></i></div>
+                        <div class="craftsman-details">
+                            <h4>الأسطى يوسف المحمدي</h4>
+                            <span>خبير النجارة - 23 سنة خبرة</span>
+                            <div class="craftsman-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.98 (267 قطعة)</span></div>
+                        </div>
+                    </div>
+                    <div class="journey-gallery">
+                        <h4>معرض الرحلة</h4>
+                        <div class="gallery-grid">
+                            <div class="gallery-item"><div class="gallery-placeholder g1"><i class="fas fa-tree"></i><small>اختيار الخشب</small></div></div>
+                            <div class="gallery-item"><div class="gallery-placeholder g2"><i class="fas fa-file-alt"></i><small>شهادة المنشأ</small></div></div>
+                            <div class="gallery-item"><div class="gallery-placeholder g3"><i class="fas fa-tint"></i><small>قراءة الرطوبة</small></div></div>
+                            <div class="gallery-item"><div class="gallery-placeholder g4"><i class="fas fa-cut"></i><small>بداية القص</small></div></div>
+                            <div class="gallery-item"><div class="gallery-placeholder g5"><i class="fas fa-hammer"></i><small>تثبيت الأرجل</small></div></div>
+                            <div class="gallery-item more"><span>+12</span></div>
+                        </div>
+                    </div>
+                    <div class="journey-actions">
+                        <button class="btn-journey-primary"><i class="fas fa-eye"></i> مشاهدة الرحلة الكاملة</button>
+                        <button class="btn-journey-secondary"><i class="fas fa-download"></i> تحميل الشهادة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WORKSHOP PAGE ==================== -->
+        <section class="page" id="page-workshop">
+            <div class="workshop-grid">
+                <div class="tablet-frame">
+                    <div class="tablet-header">
+                        <div class="tablet-logo"><i class="fas fa-leaf"></i> SAGE</div>
+                        <div class="tablet-user">مرحباً، يوسف</div>
+                        <div class="tablet-status">
+                            <span class="connected"><i class="fas fa-bolt"></i> متصل</span>
+                            <span><i class="fas fa-battery-three-quarters"></i> 87%</span>
+                            <span id="tabletTime">10:42 ص</span>
+                        </div>
+                    </div>
+                    <div class="tablet-content">
+                        <h3>طلبات اليوم</h3>
+                        <div class="workshop-order active-order">
+                            <div class="order-status-tag green"><i class="fas fa-circle"></i> نشط</div>
+                            <h4>طاولة جوز #ORD-7823</h4>
+                            <p>العميل: أحمد خالد | المرحلة: الصناعة</p>
+                            <div class="capture-buttons">
+                                <button class="capture-btn" onclick="simulateCapture('photo')"><i class="fas fa-camera"></i><span>صورة</span></button>
+                                <button class="capture-btn" onclick="simulateCapture('video')"><i class="fas fa-video"></i><span>فيديو</span></button>
+                                <button class="capture-btn" onclick="simulateCapture('voice')"><i class="fas fa-microphone"></i><span>صوت</span></button>
+                                <button class="capture-btn" onclick="simulateCapture('note')"><i class="fas fa-sticky-note"></i><span>ملاحظة</span></button>
+                            </div>
+                            <div class="order-meta"><span><i class="fas fa-clock"></i> آخر تحديث: منذ 42 دقيقة</span><span><i class="fas fa-camera"></i> صور اليوم: 3</span></div>
+                        </div>
+                        <div class="workshop-order pending-order">
+                            <div class="order-status-tag yellow"><i class="fas fa-hourglass-half"></i> بانتظار الموافقة</div>
+                            <h4>مكتب بلوط #ORD-7819</h4>
+                            <p>اختيار الخشب - أُرسل منذ 4 ساعات</p>
+                            <div class="waiting-animation"><div class="waiting-dots"><span></span><span></span><span></span></div><span>بانتظار اختيار العميل</span></div>
+                        </div>
+                        <div class="workshop-order queued-order">
+                            <div class="order-status-tag gray"><i class="fas fa-clock"></i> في الانتظار</div>
+                            <h4>كرسي صالون #ORD-7825</h4>
+                            <p>يبدأ غداً</p>
+                        </div>
+                    </div>
+                    <div class="tablet-nav">
+                        <button class="tab-btn active"><i class="fas fa-home"></i><span>الرئيسية</span></button>
+                        <button class="tab-btn"><i class="fas fa-clipboard-list"></i><span>الطلبات</span></button>
+                        <button class="tab-btn"><i class="fas fa-chart-line"></i><span>أدائي</span></button>
+                        <button class="tab-btn"><i class="fas fa-cog"></i><span>الإعدادات</span></button>
+                    </div>
+                </div>
+                <div class="capture-simulation" id="captureSimulation">
+                    <div class="capture-preview">
+                        <div class="capture-viewfinder"><i class="fas fa-camera" id="captureIcon"></i><span id="captureText">اضغط زر الالتقاط في واجهة الورشة</span></div>
+                    </div>
+                    <div class="capture-options" id="captureOptions" style="display:none">
+                        <div class="capture-type-select"><button class="type-btn active">تقدم</button><button class="type-btn">تفصيل</button><button class="type-btn">مشكلة</button><button class="type-btn">اكتمال</button></div>
+                        <div class="capture-caption"><input type="text" placeholder="أضف وصفاً (اختياري)..." value="تجميع الأرجل - تقدم ممتاز"></div>
+                        <div class="capture-visibility"><label class="checkbox-label"><input type="checkbox" checked> عرض للعميل</label><label class="checkbox-label"><input type="checkbox"> داخلي فقط</label></div>
+                        <button class="btn-gradient full" onclick="confirmCapture()"><i class="fas fa-paper-plane"></i> إرسال التحديث</button>
+                    </div>
+                    <div class="capture-success" id="captureSuccess" style="display:none">
+                        <div class="success-animation"><div class="success-circle"><i class="fas fa-check"></i></div><h3>تم الإرسال بنجاح!</h3><p>تم إرسال التحديث للعميل أحمد خالد</p></div>
+                    </div>
+                </div>
+                <div class="workshop-stats">
+                    <div class="stat-card glass"><div class="stat-icon"><i class="fas fa-camera"></i></div><div class="stat-number">847</div><span>صورة هذا الشهر</span></div>
+                    <div class="stat-card glass"><div class="stat-icon"><i class="fas fa-microphone"></i></div><div class="stat-number">124</div><span>ملاحظة صوتية</span></div>
+                    <div class="stat-card glass"><div class="stat-icon"><i class="fas fa-video"></i></div><div class="stat-number">56</div><span>فيديو تايم لابس</span></div>
+                    <div class="stat-card glass"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-number">12</div><span>دقيقة متوسط الرفع</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APPROVALS PAGE ==================== -->
+        <section class="page" id="page-approvals">
+            <div class="approval-stats-row">
+                <div class="a-stat glass"><div class="a-icon pending"><i class="fas fa-hourglass-half"></i></div><div><span class="a-num">5</span><small>معلقة</small></div></div>
+                <div class="a-stat glass"><div class="a-icon approved"><i class="fas fa-check-circle"></i></div><div><span class="a-num">28</span><small>موافق عليها</small></div></div>
+                <div class="a-stat glass"><div class="a-icon rejected"><i class="fas fa-times-circle"></i></div><div><span class="a-num">2</span><small>مرفوضة</small></div></div>
+                <div class="a-stat glass"><div class="a-icon timeout"><i class="fas fa-exclamation-triangle"></i></div><div><span class="a-num">0</span><small>منتهية المهلة</small></div></div>
+            </div>
+            <div class="approvals-grid">
+                <div class="approval-card glass">
+                    <div class="approval-type timber"><i class="fas fa-tree"></i> اختيار الخشب</div>
+                    <div class="approval-order"><h4>كرسي صالون #ORD-7825</h4><span>العميل: فهد العتيبي</span></div>
+                    <div class="approval-options">
+                        <h5>الخيارات المقدمة:</h5>
+                        <div class="wood-options">
+                            <div class="wood-option"><div class="wood-preview oak"></div><span>بلوط أمريكي</span><small>رطوبة: 8.2%</small></div>
+                            <div class="wood-option"><div class="wood-preview walnut"></div><span>جوز تركي</span><small>رطوبة: 7.8%</small></div>
+                            <div class="wood-option"><div class="wood-preview cedar"></div><span>أرز لبناني</span><small>رطوبة: 7.5%</small></div>
+                        </div>
+                    </div>
+                    <div class="approval-timer"><i class="fas fa-hourglass-half"></i><span>المهلة المتبقية: 47 ساعة 15 دقيقة</span></div>
+                    <div class="approval-status-bar pending"><i class="fas fa-clock"></i> بانتظار قرار العميل</div>
+                </div>
+                <div class="approval-card glass">
+                    <div class="approval-type finishing"><i class="fas fa-paint-roller"></i> اختيار التشطيب</div>
+                    <div class="approval-order"><h4>طاولة قهوة #ORD-7828</h4><span>العميل: خالد الدوسري</span></div>
+                    <div class="approval-options">
+                        <h5>خيارات التشطيب:</h5>
+                        <div class="finish-options">
+                            <div class="finish-option"><div class="finish-preview matte"></div><span>مات</span></div>
+                            <div class="finish-option"><div class="finish-preview satin"></div><span>ساتان</span></div>
+                            <div class="finish-option"><div class="finish-preview gloss"></div><span>لامع</span></div>
+                        </div>
+                    </div>
+                    <div class="approval-timer"><i class="fas fa-hourglass-half"></i><span>المهلة المتبقية: 44 ساعة 30 دقيقة</span></div>
+                    <div class="approval-status-bar pending"><i class="fas fa-clock"></i> بانتظار قرار العميل</div>
+                </div>
+                <div class="approval-card glass done">
+                    <div class="approval-type timber"><i class="fas fa-tree"></i> اختيار الخشب</div>
+                    <div class="approval-order"><h4>طاولة جوز #ORD-7823</h4><span>العميل: أحمد خالد</span></div>
+                    <div class="approval-decision"><i class="fas fa-check-circle"></i><div><strong>تمت الموافقة</strong><span>اختار: خشب الجوز التركي</span><small>منذ 5 أيام</small></div></div>
+                    <div class="approval-status-bar approved"><i class="fas fa-check"></i> تمت الموافقة - انتقل للمرحلة التالية</div>
+                </div>
+                <div class="approval-card glass done">
+                    <div class="approval-type timber"><i class="fas fa-tree"></i> اختيار الخشب (إعادة)</div>
+                    <div class="approval-order"><h4>خزانة أرز #ORD-7830</h4><span>العميل: نورة القحطاني</span></div>
+                    <div class="approval-decision"><div class="rejection-history"><div class="rejection-item"><i class="fas fa-times-circle"></i><span>رُفض الخيار الأول - "نمط التعريقات لا يعجبني"</span></div><div class="rejection-item resolved"><i class="fas fa-check-circle"></i><span>تم تقديم 3 بدائل - وافقت على أرز لبناني</span></div></div></div>
+                    <div class="approval-status-bar approved"><i class="fas fa-check"></i> تم الحل - استمرار العمل</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DELIVERY PAGE ==================== -->
+        <section class="page" id="page-delivery">
+            <div class="delivery-grid">
+                <div class="card glass large">
+                    <div class="card-header">
+                        <h3><i class="fas fa-map-marked-alt"></i> تتبع التوصيل المباشر</h3>
+                        <span class="live-badge"><span class="live-dot"></span> مباشر</span>
+                    </div>
+                    <div class="map-simulation">
+                        <div class="sim-map">
+                            <div class="map-grid">
+                                <div class="map-road horizontal" style="top:30%"></div>
+                                <div class="map-road horizontal" style="top:60%"></div>
+                                <div class="map-road vertical" style="right:25%"></div>
+                                <div class="map-road vertical" style="right:55%"></div>
+                                <div class="map-road vertical" style="right:80%"></div>
+                            </div>
+                            <div class="map-driver" id="mapDriver"><i class="fas fa-truck"></i></div>
+                            <div class="map-destination"><i class="fas fa-home"></i><div class="destination-pulse"></div></div>
+                            <div class="map-factory"><i class="fas fa-industry"></i><small>المصنع</small></div>
+                            <div class="map-route" id="mapRoute"></div>
+                        </div>
+                    </div>
+                    <div class="delivery-info-bar">
+                        <div class="delivery-detail"><div class="delivery-icon"><i class="fas fa-box"></i></div><div><strong>رف كتب #ORD-7832</strong><small>عبدالله الشمري - المدينة المنورة</small></div></div>
+                        <div class="delivery-detail"><div class="delivery-icon"><i class="fas fa-user"></i></div><div><strong>السائق: خالد العمري</strong><small>رقم الجوال: 05XXXXXXXX</small></div></div>
+                        <div class="delivery-eta"><div class="eta-time">35</div><span>دقيقة للوصول</span></div>
+                    </div>
+                </div>
+                <div class="card glass">
+                    <div class="card-header"><h3><i class="fas fa-shipping-fast"></i> التوصيلات النشطة</h3></div>
+                    <div class="delivery-list">
+                        <div class="delivery-item active">
+                            <div class="delivery-status in-transit"><i class="fas fa-truck"></i></div>
+                            <div class="delivery-content"><strong>رف كتب #ORD-7832</strong><span>عبدالله الشمري - المدينة</span><div class="delivery-progress"><div class="d-progress-fill" style="width:75%"></div></div><small>الوصول خلال 35 دقيقة</small></div>
+                        </div>
+                        <div class="delivery-item">
+                            <div class="delivery-status assigned"><i class="fas fa-clock"></i></div>
+                            <div class="delivery-content"><strong>مكتب بلوط #ORD-7819</strong><span>سارة محمد - جدة</span><small>مجدول ليوم 5 مارس</small></div>
+                        </div>
+                        <div class="delivery-item completed">
+                            <div class="delivery-status delivered"><i class="fas fa-check"></i></div>
+                            <div class="delivery-content"><strong>طاولة قهوة #ORD-7810</strong><span>منى الحربي - الطائف</span><small>تم التسليم - أمس 3:45 م</small></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card glass">
+                    <div class="card-header"><h3><i class="fas fa-chart-pie"></i> إحصائيات التوصيل</h3></div>
+                    <div class="delivery-stats">
+                        <div class="d-stat">
+                            <div class="d-stat-circle"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad2)" stroke-width="3" stroke-dasharray="98, 100" stroke-linecap="round"/></svg><span>98%</span></div>
+                            <small>في الموعد</small>
+                        </div>
+                        <div class="d-stat">
+                            <div class="d-stat-circle"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#grad1)" stroke-width="3" stroke-dasharray="100, 100" stroke-linecap="round"/></svg><span>100%</span></div>
+                            <small>سلامة المنتج</small>
+                        </div>
+                        <div class="d-stat">
+                            <div class="d-stat-val">4.9</div>
+                            <div class="d-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <small>تقييم التوصيل</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== REVIEWS PAGE ==================== -->
+        <section class="page" id="page-reviews">
+            <div class="reviews-summary glass">
+                <div class="overall-rating">
+                    <div class="big-rating">4.9</div>
+                    <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <span>من 156 تقييم</span>
+                </div>
+                <div class="rating-breakdown">
+                    <div class="rating-row"><span>5 نجوم</span><div class="rating-bar"><div class="rating-fill" style="width:85%"></div></div><span>132</span></div>
+                    <div class="rating-row"><span>4 نجوم</span><div class="rating-bar"><div class="rating-fill" style="width:12%"></div></div><span>19</span></div>
+                    <div class="rating-row"><span>3 نجوم</span><div class="rating-bar"><div class="rating-fill" style="width:3%"></div></div><span>4</span></div>
+                    <div class="rating-row"><span>2 نجوم</span><div class="rating-bar"><div class="rating-fill" style="width:0.6%"></div></div><span>1</span></div>
+                    <div class="rating-row"><span>1 نجمة</span><div class="rating-bar"><div class="rating-fill" style="width:0%"></div></div><span>0</span></div>
+                </div>
+            </div>
+            <div class="reviews-list">
+                <div class="review-card glass">
+                    <div class="review-header">
+                        <div class="reviewer-info"><div class="reviewer-avatar gradient-1">أ</div><div><strong>أحمد ك.</strong><span>الرياض</span></div></div>
+                        <div class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <div class="verified-badge"><i class="fas fa-shield-alt"></i> شراء موثق مع شفافية كاملة</div>
+                    <p class="review-text">"تعريقة الجوز هي بالضبط ما اخترته. مشاهدة طاولتي وهي تُصنع على مدار 3 أسابيع أوجد رابطاً مع هذه القطعة لم أشعر به قبلاً مع أي أثاث."</p>
+                    <div class="review-build-history">
+                        <h5><i class="fas fa-history"></i> سجل البناء (موثق)</h5>
+                        <div class="build-details">
+                            <span><i class="fas fa-tree"></i> الخشب: أرز لبناني، وادي البقاع</span>
+                            <span><i class="fas fa-user"></i> الحرفي: الأسطى يوسف (23 سنة خبرة)</span>
+                            <span><i class="fas fa-calendar"></i> مدة البناء: 18 يوم</span>
+                            <span><i class="fas fa-camera"></i> صور الرحلة: 24 صورة</span>
+                            <span><i class="fas fa-check-double"></i> موافقات العميل: 3/3 مراحل</span>
+                        </div>
+                        <div class="build-actions">
+                            <button class="btn-glass"><i class="fas fa-eye"></i> عرض رحلة البناء الكاملة</button>
+                            <div class="auth-hash"><i class="fas fa-lock"></i> رمز التوثيق: 7f3a...c821</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card glass">
+                    <div class="review-header">
+                        <div class="reviewer-info"><div class="reviewer-avatar gradient-2">م</div><div><strong>منى الحربي</strong><span>الطائف</span></div></div>
+                        <div class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                    <div class="verified-badge"><i class="fas fa-shield-alt"></i> شراء موثق مع شفافية كاملة</div>
+                    <p class="review-text">"حرفية استثنائية! رفضت الخشب في المرة الأولى وخلال يومين قدموا لي بدائل أفضل. النظام شفاف 100%. أنصح الجميع بتجربة SAGE."</p>
+                </div>
+                <div class="review-card glass">
+                    <div class="review-header">
+                        <div class="reviewer-info"><div class="reviewer-avatar gradient-3">ن</div><div><strong>نورة القحطاني</strong><span>مكة</span></div></div>
+                        <div class="review-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    </div>
+                    <div class="verified-badge"><i class="fas fa-shield-alt"></i> شراء موثق مع شفافية كاملة</div>
+                    <p class="review-text">"الخزانة جميلة جداً. الملاحظة الصوتية من الحرفي عن تقنية التجميع أضافت قيمة عاطفية للقطعة. فعلاً تشعر أنك جزء من عملية الصنع."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CRAFTSMEN PAGE ==================== -->
+        <section class="page" id="page-craftsmen">
+            <div class="craftsmen-grid">
+                <div class="craftsman-profile-card glass">
+                    <div class="profile-banner gradient-banner-1"></div>
+                    <div class="profile-header">
+                        <div class="profile-avatar-lg gradient-1"><i class="fas fa-user"></i></div>
+                        <h3>الأسطى يوسف المحمدي</h3>
+                        <span class="specialty">خبير النجارة والتجميع</span>
+                        <div class="profile-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>4.98</span></div>
+                        <span class="status-pill active"><span class="status-dot-sm"></span> نشط الآن</span>
+                    </div>
+                    <div class="profile-stats"><div class="p-stat"><strong>267</strong><small>قطعة مكتملة</small></div><div class="p-stat"><strong>23</strong><small>سنة خبرة</small></div><div class="p-stat"><strong>4.98</strong><small>متوسط التقييم</small></div><div class="p-stat"><strong>3</strong><small>طلبات نشطة</small></div></div>
+                    <p class="profile-bio">حرفي متمرس متخصص في الأثاث الكلاسيكي والمعاصر. يتميز بدقة التفاصيل والتزامه بأعلى معايير الجودة.</p>
+                </div>
+                <div class="craftsman-profile-card glass">
+                    <div class="profile-banner gradient-banner-2"></div>
+                    <div class="profile-header">
+                        <div class="profile-avatar-lg gradient-2"><i class="fas fa-user"></i></div>
+                        <h3>أبو علي الشامي</h3>
+                        <span class="specialty">خبير التشطيب والدهان</span>
+                        <div class="profile-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>4.95</span></div>
+                        <span class="status-pill active"><span class="status-dot-sm"></span> نشط الآن</span>
+                    </div>
+                    <div class="profile-stats"><div class="p-stat"><strong>198</strong><small>قطعة مكتملة</small></div><div class="p-stat"><strong>18</strong><small>سنة خبرة</small></div><div class="p-stat"><strong>4.95</strong><small>متوسط التقييم</small></div><div class="p-stat"><strong>2</strong><small>طلبات نشطة</small></div></div>
+                    <p class="profile-bio">فنان التشطيب والألوان. متخصص في تقنيات الدهان التقليدية والحديثة.</p>
+                </div>
+                <div class="craftsman-profile-card glass">
+                    <div class="profile-banner gradient-banner-3"></div>
+                    <div class="profile-header">
+                        <div class="profile-avatar-lg gradient-3"><i class="fas fa-user"></i></div>
+                        <h3>سعيد المنجار</h3>
+                        <span class="specialty">مفتش جودة أول</span>
+                        <div class="profile-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> <span>5.00</span></div>
+                        <span class="status-pill active"><span class="status-dot-sm"></span> نشط الآن</span>
+                    </div>
+                    <div class="profile-stats"><div class="p-stat"><strong>412</strong><small>فحص مكتمل</small></div><div class="p-stat"><strong>15</strong><small>سنة خبرة</small></div><div class="p-stat"><strong>5.00</strong><small>متوسط التقييم</small></div><div class="p-stat"><strong>0</strong><small>عيوب مررت</small></div></div>
+                    <p class="profile-bio">عين ثاقبة لأدق التفاصيل. نسبة إرجاع 0% طوال مسيرته المهنية.</p>
+                </div>
+                <div class="craftsman-profile-card glass">
+                    <div class="profile-banner gradient-banner-4"></div>
+                    <div class="profile-header">
+                        <div class="profile-avatar-lg gradient-4"><i class="fas fa-user"></i></div>
+                        <h3>ماجد النجار</h3>
+                        <span class="specialty">نجار متخصص - كراسي ومقاعد</span>
+                        <div class="profile-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.87</span></div>
+                        <span class="status-pill waiting">بانتظار</span>
+                    </div>
+                    <div class="profile-stats"><div class="p-stat"><strong>145</strong><small>قطعة مكتملة</small></div><div class="p-stat"><strong>12</strong><small>سنة خبرة</small></div><div class="p-stat"><strong>4.87</strong><small>متوسط التقييم</small></div><div class="p-stat"><strong>1</strong><small>طلب نشط</small></div></div>
+                    <p class="profile-bio">متخصص في تصميم وتصنيع الكراسي والمقاعد بجميع أنواعها.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel glass-dark" id="notifPanel">
+        <div class="notif-header"><h3>الإشعارات</h3><button onclick="clearNotifications()">مسح الكل</button></div>
+        <div class="notif-list">
+            <div class="notif-item unread"><div class="notif-icon green"><i class="fas fa-camera"></i></div><div class="notif-content"><strong>صورة جديدة من الحرفي يوسف</strong><small>طاولة جوز #ORD-7823</small><span class="notif-time">منذ 5 دقائق</span></div></div>
+            <div class="notif-item unread"><div class="notif-icon gold"><i class="fas fa-check"></i></div><div class="notif-content"><strong>سارة محمد وافقت على التشطيب</strong><small>مكتب بلوط #ORD-7819</small><span class="notif-time">منذ 23 دقيقة</span></div></div>
+            <div class="notif-item unread"><div class="notif-icon blue"><i class="fas fa-truck"></i></div><div class="notif-content"><strong>التوصيل في الطريق</strong><small>رف كتب #ORD-7832</small><span class="notif-time">منذ 30 دقيقة</span></div></div>
+            <div class="notif-item"><div class="notif-icon purple"><i class="fas fa-star"></i></div><div class="notif-content"><strong>تقييم جديد 5 نجوم</strong><small>منى الحربي - طاولة قهوة</small><span class="notif-time">منذ ساعة</span></div></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="toast-content"><strong id="toastTitle"></strong><span id="toastMessage"></span></div>
+        <button class="toast-close" onclick="document.getElementById('toast').classList.remove('show')"><i class="fas fa-times"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

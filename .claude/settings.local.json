@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(~/bin/gh auth status 2>&1)",
+      "Bash(git init && git config user.name \"alkinani05\" && git config user.email \"alkinani05@users.noreply.github.com\" && git add -A && git commit -m \"Initial commit: Sage website\")"
+    ]
+  }
+}

@@ -1,0 +1,1228 @@
+/* ============================================================
+   SAGE Dashboard - CSS Part 3: Orders, Customer Journey, Workshop
+   ============================================================
+   Dark-theme RTL Arabic glassmorphism dashboard.
+   Uses CSS variables defined in Part 1.
+   ============================================================ */
+
+
+/* ----------------------------------------------------------
+   1. ORDERS PAGE HEADER & FILTERS
+   ---------------------------------------------------------- */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 18px;
+    color: var(--text-light);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-btn.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--sage);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.filter-btn .count {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.filter-btn.active .count {
+    background: rgba(34, 197, 94, 0.2);
+}
+
+
+/* ----------------------------------------------------------
+   2. ORDERS TABLE
+   ---------------------------------------------------------- */
+
+.orders-table {
+    overflow-x: auto;
+    padding: 0;
+}
+
+.orders-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orders-table thead {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.orders-table th {
+    padding: 14px 18px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-lighter);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.orders-table td {
+    padding: 14px 18px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: var(--text);
+}
+
+.orders-table td strong {
+    color: #fff;
+}
+
+.order-row {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.order-row:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Stage Badges */
+.stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stage-badge.timber {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--sage);
+}
+
+.stage-badge.crafting {
+    background: rgba(212, 168, 83, 0.1);
+    color: var(--gold);
+}
+
+.stage-badge.finishing {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--purple);
+}
+
+.stage-badge.qc {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--blue);
+}
+
+.stage-badge.delivery {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--blue);
+}
+
+.stage-badge.completed {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--sage);
+}
+
+/* Progress Bars */
+.progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 80px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--sage), var(--gold));
+    transition: width 0.6s ease;
+}
+
+.progress-fill.complete {
+    background: linear-gradient(90deg, var(--sage), var(--sage-dark));
+}
+
+
+/* ----------------------------------------------------------
+   3. CUSTOMER JOURNEY - PHONE FRAME
+   ---------------------------------------------------------- */
+
+.journey-header {
+    margin-bottom: 20px;
+}
+
+.journey-select {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.journey-select label {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.journey-select select {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    min-width: 280px;
+    cursor: pointer;
+    appearance: none;
+    outline: none;
+}
+
+select option {
+    background: #1a1f2e;
+    color: var(--text);
+}
+
+.customer-phone-frame {
+    max-width: 420px;
+    margin: 0 auto;
+    background: #1a1a2e;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.phone-dynamic-island {
+    width: 100px;
+    height: 28px;
+    background: #000;
+    border-radius: 20px;
+    margin: 0 auto 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.phone-content {
+    background: linear-gradient(180deg, #0f1628, #0b0f19);
+    border-radius: 30px;
+    padding: 20px;
+    min-height: 700px;
+    overflow-y: auto;
+}
+
+.phone-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.phone-logo {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.phone-logo i {
+    font-size: 16px;
+}
+
+.phone-icons {
+    display: flex;
+    gap: 16px;
+    color: var(--text-light);
+    font-size: 18px;
+}
+
+.journey-product {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.journey-product h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.journey-product p {
+    color: var(--text-lighter);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* ----------------------------------------------------------
+   4. JOURNEY MILESTONES
+   ---------------------------------------------------------- */
+
+.journey-milestones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 24px;
+    padding: 0 10px;
+}
+
+.j-milestone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+}
+
+.j-milestone-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--text-lighter);
+    transition: all 0.3s ease;
+}
+
+.j-milestone span {
+    font-size: 10px;
+    color: var(--text-lighter);
+}
+
+.j-milestone .check {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 14px;
+    color: var(--sage);
+}
+
+/* Done state */
+.j-milestone.done .j-milestone-icon {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: var(--sage);
+}
+
+.j-milestone.done span {
+    color: var(--sage);
+}
+
+/* Active state */
+.j-milestone.active .j-milestone-icon {
+    background: rgba(212, 168, 83, 0.15);
+    border-color: rgba(212, 168, 83, 0.4);
+    color: var(--gold);
+}
+
+.j-milestone.active span {
+    color: var(--gold);
+}
+
+/* Connectors */
+.j-connector {
+    width: 24px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 18px;
+}
+
+.j-connector.done {
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.5), rgba(34, 197, 94, 0.3));
+}
+
+/* Pulse ring on active milestone */
+.pulse-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(212, 168, 83, 0.3);
+    animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   5. JOURNEY PROGRESS BAR
+   ---------------------------------------------------------- */
+
+.journey-progress-bar {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    height: 24px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.journey-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage), var(--gold));
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+.journey-progress-bar span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+}
+
+
+/* ----------------------------------------------------------
+   6. LIVE UPDATE CARD
+   ---------------------------------------------------------- */
+
+.live-update-card {
+    background: rgba(34, 197, 94, 0.05);
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sage);
+    margin-bottom: 8px;
+}
+
+.live-update-card h4 {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.update-image {
+    margin-bottom: 12px;
+}
+
+.image-placeholder {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.image-placeholder i {
+    font-size: 32px;
+    color: var(--text-lighter);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.image-placeholder span {
+    font-size: 12px;
+    color: var(--text-light);
+    display: block;
+}
+
+.image-placeholder small {
+    font-size: 10px;
+    color: var(--text-lighter);
+}
+
+/* Voice Note */
+.voice-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 24px;
+    padding: 8px 14px;
+    margin-bottom: 8px;
+}
+
+.play-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sage);
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.wave-form {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    height: 24px;
+}
+
+.wave-form span {
+    width: 3px;
+    background: var(--sage);
+    border-radius: 2px;
+    animation: waveAnim 1.2s ease-in-out infinite;
+}
+
+.wave-form span:nth-child(1)  { height: 8px;  animation-delay: 0s; }
+.wave-form span:nth-child(2)  { height: 14px; animation-delay: 0.06s; }
+.wave-form span:nth-child(3)  { height: 10px; animation-delay: 0.12s; }
+.wave-form span:nth-child(4)  { height: 18px; animation-delay: 0.18s; }
+.wave-form span:nth-child(5)  { height: 12px; animation-delay: 0.24s; }
+.wave-form span:nth-child(6)  { height: 20px; animation-delay: 0.3s; }
+.wave-form span:nth-child(7)  { height: 8px;  animation-delay: 0.36s; }
+.wave-form span:nth-child(8)  { height: 16px; animation-delay: 0.42s; }
+.wave-form span:nth-child(9)  { height: 10px; animation-delay: 0.48s; }
+.wave-form span:nth-child(10) { height: 22px; animation-delay: 0.54s; }
+.wave-form span:nth-child(11) { height: 14px; animation-delay: 0.6s; }
+.wave-form span:nth-child(12) { height: 18px; animation-delay: 0.66s; }
+.wave-form span:nth-child(13) { height: 8px;  animation-delay: 0.72s; }
+.wave-form span:nth-child(14) { height: 12px; animation-delay: 0.78s; }
+.wave-form span:nth-child(15) { height: 20px; animation-delay: 0.84s; }
+.wave-form span:nth-child(16) { height: 10px; animation-delay: 0.9s; }
+.wave-form span:nth-child(17) { height: 16px; animation-delay: 0.96s; }
+.wave-form span:nth-child(18) { height: 8px;  animation-delay: 1.02s; }
+.wave-form span:nth-child(19) { height: 14px; animation-delay: 1.08s; }
+.wave-form span:nth-child(20) { height: 10px; animation-delay: 1.14s; }
+
+@keyframes waveAnim {
+    0%, 100% {
+        transform: scaleY(0.5);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.duration {
+    font-size: 12px;
+    color: var(--text-light);
+    flex-shrink: 0;
+}
+
+.voice-text {
+    font-size: 12px;
+    color: var(--text-light);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+
+/* ----------------------------------------------------------
+   7. CRAFTSMAN CARD (inside Phone)
+   ---------------------------------------------------------- */
+
+.craftsman-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.craftsman-photo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+}
+
+.craftsman-photo.gradient-1 {
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+}
+
+.craftsman-details {
+    flex: 1;
+}
+
+.craftsman-details h4 {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.craftsman-details > span {
+    font-size: 11px;
+    color: var(--text-light);
+    display: block;
+}
+
+.craftsman-rating {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 6px;
+}
+
+.craftsman-rating i {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.craftsman-rating span {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-right: 4px;
+}
+
+
+/* ----------------------------------------------------------
+   8. JOURNEY GALLERY
+   ---------------------------------------------------------- */
+
+.journey-gallery {
+    margin-bottom: 16px;
+}
+
+.journey-gallery h4 {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 10px;
+}
+
+.gallery-placeholder i {
+    font-size: 20px;
+}
+
+.gallery-placeholder small {
+    font-size: 9px;
+    text-align: center;
+}
+
+.gallery-placeholder.g1 {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
+    color: var(--sage);
+}
+
+.gallery-placeholder.g2 {
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.05));
+    color: var(--gold);
+}
+
+.gallery-placeholder.g3 {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05));
+    color: var(--blue);
+}
+
+.gallery-placeholder.g4 {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(139, 92, 246, 0.05));
+    color: var(--purple);
+}
+
+.gallery-placeholder.g5 {
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.05));
+    color: var(--gold);
+}
+
+.gallery-item.more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+
+/* ----------------------------------------------------------
+   9. JOURNEY ACTIONS
+   ---------------------------------------------------------- */
+
+.journey-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-journey-primary {
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-journey-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* ----------------------------------------------------------
+   10. WORKSHOP GRID & TABLET FRAME
+   ---------------------------------------------------------- */
+
+.workshop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tablet-frame {
+    background: #1a1a2e;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.tablet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
+}
+
+.tablet-logo {
+    font-weight: 800;
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tablet-user {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.tablet-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.tablet-status .connected {
+    color: var(--sage);
+}
+
+.tablet-content {
+    padding: 20px;
+}
+
+.tablet-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   11. WORKSHOP ORDERS
+   ---------------------------------------------------------- */
+
+.workshop-order {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.workshop-order.active-order {
+    border-color: rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.03);
+}
+
+.workshop-order.pending-order {
+    border-color: rgba(212, 168, 83, 0.15);
+}
+
+.workshop-order.queued-order {
+    opacity: 0.6;
+}
+
+.order-status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.order-status-tag.green {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--sage);
+}
+
+.order-status-tag.yellow {
+    background: rgba(212, 168, 83, 0.12);
+    color: var(--gold);
+}
+
+.order-status-tag.gray {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
+}
+
+.order-status-tag i {
+    font-size: 6px;
+}
+
+.workshop-order h4 {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.workshop-order p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+
+/* ----------------------------------------------------------
+   12. CAPTURE BUTTONS
+   ---------------------------------------------------------- */
+
+.capture-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.capture-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Tajawal', sans-serif;
+    font-size: inherit;
+}
+
+.capture-btn:hover {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: var(--sage);
+}
+
+.capture-btn i {
+    font-size: 18px;
+}
+
+.capture-btn span {
+    font-size: 11px;
+}
+
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-lighter);
+}
+
+
+/* ----------------------------------------------------------
+   13. WAITING ANIMATION
+   ---------------------------------------------------------- */
+
+.waiting-animation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.waiting-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.waiting-dots span {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: waitBounce 1.4s infinite ease-in-out;
+}
+
+.waiting-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.waiting-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes waitBounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+
+/* ----------------------------------------------------------
+   14. TABLET NAV
+   ---------------------------------------------------------- */
+
+.tablet-nav {
+    display: flex;
+    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    color: var(--text-lighter);
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    font-size: inherit;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: var(--sage);
+}
+
+.tab-btn i {
+    font-size: 18px;
+}
+
+.tab-btn span {
+    font-size: 10px;
+}
+
+
+/* ----------------------------------------------------------
+   15. CAPTURE SIMULATION
+   ---------------------------------------------------------- */
+
+.capture-simulation {
+    grid-column: span 1;
+}
+
+.capture-preview {
+    background: #1a1a2e;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.capture-viewfinder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px;
+    color: var(--text-lighter);
+}
+
+.capture-viewfinder i {
+    font-size: 48px;
+}
+
+.capture-viewfinder span {
+    font-size: 13px;
+    text-align: center;
+}
+
+.capture-options {
+    padding: 16px;
+}
+
+.capture-type-select {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.type-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.type-btn.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--sage);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.capture-caption {
+    margin-bottom: 12px;
+}
+
+.capture-caption input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.capture-caption input:focus {
+    border-color: var(--border-hover);
+}
+
+.capture-visibility {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    accent-color: var(--sage);
+}
+
+
+/* ----------------------------------------------------------
+   16. CAPTURE SUCCESS
+   ---------------------------------------------------------- */
+
+.capture-success {
+    padding: 40px;
+    text-align: center;
+}
+
+.success-animation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.success-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.15);
+    border: 2px solid var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--sage);
+    animation: successPop 0.5s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-animation h3 {
+    font-size: 18px;
+    color: #fff;
+}
+
+.success-animation p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+
+/* ----------------------------------------------------------
+   17. WORKSHOP STATS
+   ---------------------------------------------------------- */
+
+.workshop-stats {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.stat-card.glass {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 18px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: var(--text-light);
+}

@@ -1,0 +1,1349 @@
+/* ==========================================================================
+   SAGE Dashboard - CSS Part 4: Approvals, Delivery, Reviews, Craftsmen,
+   Notifications, Responsive
+   ==========================================================================
+   Dark-theme RTL Arabic glassmorphism dashboard.
+   Variables defined in Part 1 (--bg, --bg-card, --border, --sage, etc.)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Approvals Stats Row
+   ========================================================================== */
+
+.approval-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.a-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+}
+
+.a-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.a-icon.pending {
+    background: rgba(212, 168, 83, 0.12);
+    color: var(--gold);
+}
+
+.a-icon.approved {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--sage);
+}
+
+.a-icon.rejected {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--red);
+}
+
+.a-icon.timeout {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
+}
+
+.a-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+}
+
+.a-stat small {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+
+/* ==========================================================================
+   2. Approvals Grid & Cards
+   ========================================================================== */
+
+.approvals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.approval-card {
+    border-radius: var(--radius);
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    transition: 0.3s;
+}
+
+.approval-card:hover {
+    border-color: var(--border-hover);
+}
+
+.approval-card.done {
+    opacity: 0.7;
+}
+
+/* -- Approval Type Badges ------------------------------------------------- */
+
+.approval-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.approval-type.timber {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--sage);
+}
+
+.approval-type.finishing {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--purple);
+}
+
+/* -- Approval Order ------------------------------------------------------- */
+
+.approval-order h4 {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.approval-order span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* -- Approval Options (Wood / Finish) ------------------------------------- */
+
+.approval-options {
+    margin-top: 14px;
+}
+
+.approval-options h5 {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.wood-options,
+.finish-options {
+    display: flex;
+    gap: 10px;
+}
+
+.wood-option,
+.finish-option {
+    text-align: center;
+    flex: 1;
+}
+
+.wood-preview,
+.finish-preview {
+    width: 100%;
+    height: 60px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.wood-preview:hover,
+.finish-preview:hover {
+    border-color: var(--border-hover);
+}
+
+/* Wood type gradients */
+.wood-preview.oak {
+    background: linear-gradient(135deg, #8B6914, #C4A35A);
+}
+
+.wood-preview.walnut {
+    background: linear-gradient(135deg, #4A3728, #7B5E42);
+}
+
+.wood-preview.cedar {
+    background: linear-gradient(135deg, #A0522D, #CD853F);
+}
+
+/* Finish type gradients */
+.finish-preview.matte {
+    background: linear-gradient(135deg, #3a3a3a, #555);
+}
+
+.finish-preview.satin {
+    background: linear-gradient(135deg, #555, #888);
+}
+
+.finish-preview.gloss {
+    background: linear-gradient(135deg, #888, #ccc);
+}
+
+.wood-option span,
+.finish-option span {
+    display: block;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.wood-option small,
+.finish-option small {
+    font-size: 10px;
+    color: var(--text-lighter);
+}
+
+/* -- Approval Timer ------------------------------------------------------- */
+
+.approval-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(212, 168, 83, 0.06);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--gold);
+}
+
+/* -- Approval Decision ---------------------------------------------------- */
+
+.approval-decision {
+    margin-top: 14px;
+}
+
+.approval-decision > i {
+    font-size: 18px;
+    color: var(--sage);
+}
+
+.approval-decision strong {
+    color: #fff;
+    font-size: 14px;
+    display: block;
+}
+
+.approval-decision span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.approval-decision small {
+    font-size: 11px;
+    color: var(--text-lighter);
+}
+
+/* -- Rejection History ---------------------------------------------------- */
+
+.rejection-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rejection-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-light);
+    padding: 8px 0;
+}
+
+.rejection-item i {
+    font-size: 14px;
+    color: var(--red);
+    flex-shrink: 0;
+}
+
+.rejection-item.resolved i {
+    color: var(--sage);
+}
+
+/* -- Approval Status Bar -------------------------------------------------- */
+
+.approval-status-bar {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.approval-status-bar.pending {
+    background: rgba(212, 168, 83, 0.08);
+    color: var(--gold);
+}
+
+.approval-status-bar.approved {
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--sage);
+}
+
+
+/* ==========================================================================
+   3. Delivery Grid
+   ========================================================================== */
+
+.delivery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.delivery-grid .card.large {
+    grid-column: span 2;
+}
+
+
+/* ==========================================================================
+   4. Map Simulation
+   ========================================================================== */
+
+.map-simulation {
+    padding: 20px;
+}
+
+.sim-map {
+    position: relative;
+    height: 300px;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.03), rgba(59, 130, 246, 0.03));
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.map-grid {
+    position: absolute;
+    inset: 0;
+}
+
+.map-road {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.map-road.horizontal {
+    left: 0;
+    right: 0;
+    height: 2px;
+}
+
+.map-road.vertical {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+}
+
+.map-driver {
+    position: absolute;
+    top: 30%;
+    right: 75%;
+    width: 36px;
+    height: 36px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    transition: all 0.5s ease;
+}
+
+.map-destination {
+    position: absolute;
+    bottom: 20%;
+    right: 20%;
+    z-index: 2;
+}
+
+.map-destination > i {
+    font-size: 24px;
+    color: var(--sage);
+}
+
+.destination-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.2);
+    animation: destinationPulse 2s infinite;
+}
+
+@keyframes destinationPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+.map-factory {
+    position: absolute;
+    top: 15%;
+    right: 80%;
+    z-index: 2;
+    text-align: center;
+}
+
+.map-factory i {
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.map-factory small {
+    display: block;
+    font-size: 9px;
+    color: var(--text-lighter);
+    margin-top: 4px;
+}
+
+.map-route {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   5. Delivery Info Bar
+   ========================================================================== */
+
+.delivery-info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.delivery-detail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.delivery-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delivery-detail strong {
+    font-size: 13px;
+    color: #fff;
+    display: block;
+}
+
+.delivery-detail small {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.delivery-eta {
+    text-align: center;
+}
+
+.eta-time {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--sage);
+    line-height: 1;
+}
+
+.delivery-eta span {
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+
+/* ==========================================================================
+   6. Delivery List
+   ========================================================================== */
+
+.delivery-list {
+    padding: 12px 20px;
+}
+
+.delivery-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.delivery-item:last-child {
+    border-bottom: none;
+}
+
+.delivery-item.active {
+    background: rgba(59, 130, 246, 0.03);
+    margin: 0 -20px;
+    padding: 14px 20px;
+    border-radius: 10px;
+}
+
+.delivery-item.completed {
+    opacity: 0.6;
+}
+
+.delivery-status {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.delivery-status.in-transit {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--blue);
+}
+
+.delivery-status.assigned {
+    background: rgba(212, 168, 83, 0.12);
+    color: var(--gold);
+}
+
+.delivery-status.delivered {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--sage);
+}
+
+.delivery-content {
+    flex: 1;
+}
+
+.delivery-content strong {
+    font-size: 13px;
+    color: #fff;
+    display: block;
+}
+
+.delivery-content span {
+    font-size: 12px;
+    color: var(--text-light);
+    display: block;
+}
+
+.delivery-content small {
+    font-size: 11px;
+    color: var(--text-lighter);
+    display: block;
+    margin-top: 4px;
+}
+
+.delivery-progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.d-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--sage));
+    border-radius: 2px;
+}
+
+
+/* ==========================================================================
+   7. Delivery Stats
+   ========================================================================== */
+
+.delivery-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 24px;
+}
+
+.d-stat {
+    text-align: center;
+}
+
+.d-stat-circle {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    margin: 0 auto 8px;
+}
+
+.d-stat-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.d-stat-circle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.d-stat small {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.d-stat-val {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+
+.d-stars {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+
+/* ==========================================================================
+   8. Reviews Summary
+   ========================================================================== */
+
+.reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+}
+
+.overall-rating {
+    text-align: center;
+    min-width: 160px;
+}
+
+.big-rating {
+    font-size: 56px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+}
+
+.rating-stars {
+    color: var(--gold);
+    font-size: 18px;
+    margin: 6px 0;
+}
+
+.overall-rating > span {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* -- Rating Breakdown ----------------------------------------------------- */
+
+.rating-breakdown {
+    flex: 1;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.rating-row > span {
+    font-size: 12px;
+    color: var(--text-light);
+    min-width: 50px;
+}
+
+.rating-row > span:last-child {
+    min-width: 30px;
+    text-align: left;
+}
+
+.rating-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.rating-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 3px;
+}
+
+
+/* ==========================================================================
+   9. Reviews List
+   ========================================================================== */
+
+.reviews-list {
+    display: grid;
+    gap: 20px;
+}
+
+.review-card {
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 14px;
+}
+
+.reviewer-avatar.gradient-1 {
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+}
+
+.reviewer-avatar.gradient-2 {
+    background: linear-gradient(135deg, #D4A853, #B8860B);
+}
+
+.reviewer-avatar.gradient-3 {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+.reviewer-info strong {
+    font-size: 14px;
+    color: #fff;
+    display: block;
+}
+
+.reviewer-info span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.review-rating i {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+/* -- Verified Badge ------------------------------------------------------- */
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(34, 197, 94, 0.08);
+    color: var(--sage);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.review-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+/* -- Review Build History ------------------------------------------------- */
+
+.review-build-history {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.review-build-history h5 {
+    font-size: 13px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.review-build-history h5 i {
+    color: var(--gold);
+}
+
+.build-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.build-details span {
+    font-size: 12px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.build-details i {
+    width: 16px;
+    text-align: center;
+    color: var(--text-lighter);
+}
+
+.build-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.auth-hash {
+    font-size: 11px;
+    color: var(--text-lighter);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: monospace;
+}
+
+
+/* ==========================================================================
+   10. Craftsmen Grid
+   ========================================================================== */
+
+.craftsmen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.craftsman-profile-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    transition: 0.3s;
+}
+
+.craftsman-profile-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+/* -- Profile Banner ------------------------------------------------------- */
+
+.profile-banner {
+    height: 100px;
+}
+
+.gradient-banner-1 {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(22, 163, 74, 0.1));
+}
+
+.gradient-banner-2 {
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.3), rgba(184, 134, 11, 0.1));
+}
+
+.gradient-banner-3 {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.1));
+}
+
+.gradient-banner-4 {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(124, 58, 237, 0.1));
+}
+
+/* -- Profile Header ------------------------------------------------------- */
+
+.profile-header {
+    text-align: center;
+    padding: 0 20px 16px;
+    margin-top: -32px;
+}
+
+.profile-avatar-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    margin: 0 auto 10px;
+    border: 3px solid var(--bg);
+}
+
+.profile-avatar-lg.gradient-1 {
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+}
+
+.profile-avatar-lg.gradient-2 {
+    background: linear-gradient(135deg, #D4A853, #B8860B);
+}
+
+.profile-avatar-lg.gradient-3 {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+.profile-avatar-lg.gradient-4 {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+}
+
+.profile-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.specialty {
+    font-size: 12px;
+    color: var(--text-light);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.profile-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: 8px;
+}
+
+.profile-rating i {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+.profile-rating span {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-right: 4px;
+}
+
+/* -- Profile Stats -------------------------------------------------------- */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.p-stat {
+    text-align: center;
+    padding: 14px 8px;
+}
+
+.p-stat strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+}
+
+.p-stat small {
+    font-size: 10px;
+    color: var(--text-light);
+}
+
+/* -- Profile Bio ---------------------------------------------------------- */
+
+.profile-bio {
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   11. Notification Panel
+   ========================================================================== */
+
+.notification-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 380px;
+    height: 100%;
+    background: rgba(17, 24, 39, 0.97);
+    backdrop-filter: blur(30px);
+    border-left: 1px solid var(--border);
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.notification-panel.open {
+    transform: translateX(0);
+}
+
+/* -- Notification Header -------------------------------------------------- */
+
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notif-header h3 {
+    font-size: 16px;
+    color: #fff;
+}
+
+.notif-header button {
+    background: none;
+    border: none;
+    color: var(--text-lighter);
+    cursor: pointer;
+    font-family: Tajawal;
+    font-size: 12px;
+}
+
+.notif-header button:hover {
+    color: var(--text);
+}
+
+/* -- Notification List ---------------------------------------------------- */
+
+.notif-list {
+    padding: 8px;
+}
+
+.notif-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.notif-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.notif-item.unread {
+    background: rgba(34, 197, 94, 0.03);
+    border-right: 3px solid var(--sage);
+}
+
+/* -- Notification Icon ---------------------------------------------------- */
+
+.notif-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.notif-icon.green {
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--sage);
+}
+
+.notif-icon.gold {
+    background: rgba(212, 168, 83, 0.12);
+    color: var(--gold);
+}
+
+.notif-icon.blue {
+    background: rgba(59, 130, 246, 0.12);
+    color: var(--blue);
+}
+
+.notif-icon.purple {
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--purple);
+}
+
+/* -- Notification Content ------------------------------------------------- */
+
+.notif-content strong {
+    font-size: 13px;
+    color: #fff;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.notif-content small {
+    font-size: 12px;
+    color: var(--text-light);
+    display: block;
+}
+
+.notif-time {
+    font-size: 11px;
+    color: var(--text-lighter);
+    display: block;
+    margin-top: 4px;
+}
+
+
+/* ==========================================================================
+   12. Toast
+   ========================================================================== */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 300;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.12);
+    color: var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.toast-content strong {
+    font-size: 13px;
+    color: #fff;
+    display: block;
+}
+
+.toast-content span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-lighter);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+}
+
+
+/* ==========================================================================
+   13. Responsive Media Queries
+   ========================================================================== */
+
+/* -- Breakpoint: 1200px (Tablet Landscape / Small Desktop) ---------------- */
+
+@media (max-width: 1200px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card.large {
+        grid-column: span 1;
+    }
+
+    .approval-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .approvals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .craftsmen-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .delivery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .delivery-grid .card.large {
+        grid-column: span 1;
+    }
+
+    .workshop-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workshop-stats {
+        grid-column: span 1;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* -- Breakpoint: 768px (Mobile) ------------------------------------------- */
+
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 0px;
+    }
+
+    .sidebar {
+        transform: translateX(100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-right: 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .approval-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .workshop-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-summary {
+        flex-direction: column;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .page {
+        padding: 16px;
+    }
+
+    .customer-phone-frame {
+        max-width: 100%;
+    }
+
+    .delivery-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .capture-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
