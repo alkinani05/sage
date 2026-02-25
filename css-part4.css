@@ -1042,20 +1042,19 @@
 .notification-panel {
     position: fixed;
     top: 0;
-    right: 0;
+    left: -400px;
     width: 380px;
     height: 100%;
     background: rgba(17, 24, 39, 0.97);
     backdrop-filter: blur(30px);
-    border-left: 1px solid var(--border);
-    z-index: 200;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    border-right: 1px solid var(--border);
+    z-index: 9500;
+    transition: left 0.3s ease;
     overflow-y: auto;
 }
 
 .notification-panel.open {
-    transform: translateX(0);
+    left: 0;
 }
 
 /* -- Notification Header -------------------------------------------------- */

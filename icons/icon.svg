@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="256" fill="#22C55E"/>
+  <g transform="translate(256, 256) scale(0.55)" fill="white">
+    <!-- Main leaf shape -->
+    <path d="M0,-180 C80,-160 160,-80 170,20 C175,80 140,150 80,180 C70,185 60,175 65,165 C90,120 95,70 80,20 C70,-20 40,-50 0,-60 C-40,-50 -70,-20 -80,20 C-95,70 -90,120 -65,165 C-60,175 -70,185 -80,180 C-140,150 -175,80 -170,20 C-160,-80 -80,-160 0,-180Z" opacity="0.95"/>
+    <!-- Center vein -->
+    <path d="M0,-160 L0,170" stroke="#22C55E" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <!-- Side veins -->
+    <path d="M0,-100 L-55,-60" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,-100 L55,-60" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,-40 L-70,0" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,-40 L70,0" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,30 L-60,65" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,30 L60,65" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,90 L-45,120" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M0,90 L45,120" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+  </g>
+</svg>

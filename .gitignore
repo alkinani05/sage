@@ -1,0 +1,7 @@
+node_modules/
+sage.db
+sage.db-shm
+sage.db-wal
+uploads/*
+!uploads/.gitkeep
+.env
