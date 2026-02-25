@@ -626,31 +626,673 @@
     to { background-position: -200% 0; }
 }
 
-/* ─── RESPONSIVE ADDITIONS ─── */
-@media (max-width: 768px) {
+/* ═══════════════════════════════════════════════════════════════
+   COMPREHENSIVE MOBILE RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── TABLET: 1200px ─── */
+@media (max-width: 1200px) {
     .chat-panel {
-        width: 100%;
+        width: 320px;
+    }
+}
+
+/* ─── TABLET SMALL: 992px ─── */
+@media (max-width: 992px) {
+    :root {
+        --sidebar-width: 0px;
+        --topbar-height: 60px;
     }
 
+    .sidebar {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        width: 270px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-right: 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card.large {
+        grid-column: span 1;
+    }
+
+    .approvals-grid,
+    .delivery-grid,
+    .craftsmen-grid,
+    .workshop-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workshop-stats {
+        grid-column: span 1;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .approval-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        flex-wrap: wrap;
+    }
+}
+
+/* ─── MOBILE: 768px ─── */
+@media (max-width: 768px) {
+    :root {
+        --topbar-height: 56px;
+    }
+
+    /* Sidebar - full screen overlay on mobile */
+    .sidebar {
+        width: 100%;
+        transform: translateX(100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* Topbar */
+    .topbar {
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .topbar-title h1 {
+        font-size: 15px;
+    }
+
+    .date-display {
+        display: none;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .topbar-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    /* Pages */
+    .page {
+        padding: 12px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .page-header h2 {
+        font-size: 18px;
+    }
+
+    /* Filters - horizontal scroll */
+    .filters {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        flex-wrap: nowrap;
+    }
+
+    .filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+
+    /* KPI Grid - single column */
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 14px 16px;
+    }
+
+    /* Orders Table - card layout on mobile */
+    .orders-table {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .orders-table table {
+        min-width: 600px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    /* Stage badges */
+    .stage-badge {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+
+    /* Progress bars */
+    .progress-bar {
+        min-width: 60px;
+    }
+
+    /* Dashboard grid */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card.large {
+        grid-column: span 1;
+    }
+
+    /* Customer Journey - phone frame */
+    .customer-phone-frame {
+        max-width: 100%;
+        border-radius: 24px;
+        padding: 8px;
+    }
+
+    .phone-content {
+        border-radius: 20px;
+        padding: 14px;
+        min-height: 500px;
+    }
+
+    .phone-dynamic-island {
+        width: 80px;
+        height: 22px;
+    }
+
+    /* Journey timeline */
+    .customer-journey-timeline {
+        padding: 0;
+    }
+
+    .journey-step {
+        padding: 12px;
+    }
+
+    /* Workshop */
+    .workshop-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .workshop-stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .capture-buttons {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .capture-btn {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .capture-viewfinder {
+        height: 200px;
+    }
+
+    .build-details {
+        grid-template-columns: 1fr;
+    }
+
+    /* Approvals */
+    .approvals-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .approval-stats-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .approval-card {
+        padding: 14px;
+    }
+
+    .approval-actions {
+        flex-direction: column;
+    }
+
+    .wood-options,
+    .finish-options {
+        gap: 8px;
+    }
+
+    /* Delivery */
+    .delivery-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .delivery-info-bar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .delivery-detail {
+        font-size: 13px;
+    }
+
+    .delivery-stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .delivery-eta .eta-time {
+        font-size: 28px;
+    }
+
+    #leafletMap {
+        height: 250px !important;
+    }
+
+    .map-container {
+        border-radius: 12px;
+    }
+
+    /* Delivery items list */
+    .delivery-item {
+        padding: 12px;
+    }
+
+    .delivery-content {
+        font-size: 13px;
+    }
+
+    /* Reviews */
+    .reviews-summary {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .review-card {
+        padding: 16px;
+    }
+
+    .reviewer-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .review-text {
+        font-size: 13px;
+    }
+
+    /* Craftsmen */
+    .craftsmen-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .craftsman-profile-card {
+        padding: 16px;
+    }
+
+    .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    /* Chat panel - full screen */
+    .chat-panel {
+        width: 100%;
+        left: -100%;
+    }
+
+    .chat-panel.open {
+        left: 0;
+    }
+
+    /* Modal */
     .modal-content {
         width: 95%;
         max-width: none;
         margin: 10px;
+        max-height: 95vh;
     }
 
+    .modal-header {
+        padding: 14px 16px;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    /* Action buttons */
     .action-buttons {
         flex-direction: column;
         width: 100%;
+        gap: 8px;
+    }
+
+    .action-buttons .btn-glass,
+    .action-buttons .btn-gradient,
+    .action-buttons .export-dropdown {
+        width: 100%;
+    }
+
+    .export-dropdown .btn-glass {
+        width: 100%;
+        justify-content: center;
     }
 
     .export-menu {
-        left: auto;
+        left: 0;
         right: 0;
+        width: 100%;
+    }
+
+    /* Notification panel */
+    .notification-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Activity list */
+    .activity-item {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    /* Charts */
+    .chart-container {
+        height: 200px !important;
+    }
+
+    /* Widget toggles */
+    .widget-toggle {
+        padding: 10px 12px;
+    }
+
+    /* Buttons general */
+    .btn-glass,
+    .btn-gradient {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    /* Select dropdowns */
+    select {
+        min-width: unset !important;
+        width: 100%;
+    }
+
+    /* Toast notifications */
+    .toast {
+        left: 10px !important;
+        right: 10px !important;
+        max-width: none !important;
+        min-width: unset !important;
     }
 }
 
-@media (max-width: 1200px) {
-    .chat-panel {
-        width: 320px;
+/* ─── SMALL MOBILE: 480px ─── */
+@media (max-width: 480px) {
+    .page {
+        padding: 8px;
+    }
+
+    .topbar {
+        padding: 0 8px;
+    }
+
+    .topbar-title h1 {
+        font-size: 13px;
+    }
+
+    /* KPI cards compact */
+    .kpi-card {
+        padding: 12px;
+    }
+
+    .kpi-card h3 {
+        font-size: 22px;
+    }
+
+    .kpi-card p {
+        font-size: 11px;
+    }
+
+    /* Cards compact */
+    .card {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    /* Workshop stats single column */
+    .workshop-stats {
+        grid-template-columns: 1fr;
+    }
+
+    /* Profile stats single column */
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    /* Capture buttons 1 column */
+    .capture-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    /* Phone frame tighter */
+    .customer-phone-frame {
+        padding: 6px;
+        border-radius: 20px;
+    }
+
+    .phone-content {
+        padding: 10px;
+        border-radius: 16px;
+        min-height: 400px;
+    }
+
+    /* Approval card */
+    .approval-card {
+        padding: 12px;
+    }
+
+    .approval-timer {
+        font-size: 12px;
+    }
+
+    /* Review cards */
+    .review-card {
+        padding: 12px;
+    }
+
+    /* Table even smaller */
+    .orders-table th,
+    .orders-table td {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    /* Delivery ETA */
+    .delivery-eta .eta-time {
+        font-size: 24px;
+    }
+
+    /* Login form */
+    .login-tabs {
+        flex-direction: column;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    /* Leaflet map smaller */
+    #leafletMap {
+        height: 200px !important;
+    }
+
+    /* Chat */
+    .chat-msg {
+        max-width: 90%;
+        font-size: 13px;
+    }
+
+    .chat-input-area {
+        padding: 8px 10px;
+    }
+
+    .chat-input-area input {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .chat-input-area button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ─── LANDSCAPE MOBILE FIX ─── */
+@media (max-height: 500px) and (orientation: landscape) {
+    .modal-content {
+        max-height: 95vh;
+    }
+
+    .phone-content {
+        min-height: 300px;
+    }
+
+    #leafletMap {
+        height: 180px !important;
+    }
+}
+
+/* ─── TOUCH IMPROVEMENTS ─── */
+@media (hover: none) and (pointer: coarse) {
+    .nav-item {
+        padding: 14px 16px;
+    }
+
+    .filter-btn {
+        padding: 10px 16px;
+    }
+
+    .topbar-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .btn-glass,
+    .btn-gradient,
+    .btn-approve,
+    .btn-reject {
+        min-height: 44px;
+    }
+
+    .order-row td {
+        padding: 14px 12px;
+    }
+
+    .chat-input-area button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .modal-close {
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .wood-option,
+    .finish-option {
+        padding: 6px;
+    }
+}
+
+/* ─── SIDEBAR OVERLAY BACKDROP ─── */
+@media (max-width: 992px) {
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+        backdrop-filter: blur(4px);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
+
+/* ─── SAFE AREA (NOTCH DEVICES) ─── */
+@supports (padding: env(safe-area-inset-bottom)) {
+    @media (max-width: 768px) {
+        .sidebar {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .chat-input-area {
+            padding-bottom: calc(12px + env(safe-area-inset-bottom));
+        }
+
+        .page {
+            padding-bottom: calc(12px + env(safe-area-inset-bottom));
+        }
     }
 }

@@ -1222,7 +1222,32 @@ function clearNotifications() {
 function initMobileMenu() {
     const toggle = document.getElementById('menuToggle');
     const sidebar = document.getElementById('sidebar');
-    if (toggle && sidebar) toggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+    const overlay = document.getElementById('sidebarOverlay');
+
+    if (toggle && sidebar) {
+        toggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active', sidebar.classList.contains('open'));
+        });
+    }
+
+    // Close sidebar when clicking overlay
+    if (overlay) {
+        overlay.addEventListener('click', () => {
+            if (sidebar) sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+        });
+    }
+
+    // Close sidebar when navigating on mobile
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+            if (window.innerWidth <= 992 && sidebar) {
+                sidebar.classList.remove('open');
+                if (overlay) overlay.classList.remove('active');
+            }
+        });
+    });
 }
 
 // ─── TABLET CLOCK ───
